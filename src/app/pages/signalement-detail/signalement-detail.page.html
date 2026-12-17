@@ -1,0 +1,88 @@
+<div class="page">
+  <a class="back-link" routerLink="/signalements">← Retour à la liste</a>
+
+  <div *ngIf="isLoading" class="info panel">Chargement du signalement...</div>
+
+  <div *ngIf="!isLoading && errorMessage" class="panel">
+    <p class="error-banner">{{ errorMessage }}</p>
+  </div>
+
+  <ng-container *ngIf="!isLoading && !errorMessage && signalement as s">
+    <header class="header">
+      <div>
+        <p class="eyebrow">Signalement #{{ s._id.slice(-6) }}</p>
+        <h1>Détail du signalement</h1>
+        <p class="meta">Créé le {{ getDate(s.createdAt) }}</p>
+      </div>
+      <span [class]="getStatutClass(s)">{{ getStatutLabel(s) }}</span>
+    </header>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Informations</h2>
+        <dl class="details">
+          <div class="detail-row">
+            <dt>ID</dt>
+            <dd class="mono">{{ s._id }}</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Statut</dt>
+            <dd>{{ getStatutLabel(s) }}</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Motif</dt>
+            <dd>{{ s.motif }}</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Contenu</dt>
+            <dd class="description">{{ s.contenu }}</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Date de création</dt>
+            <dd>{{ getDate(s.createdAt) }}</dd>
+          </div>
+          <div class="detail-row" *ngIf="s.dateTraitement">
+            <dt>Date de traitement</dt>
+            <dd>{{ getDate(s.dateTraitement) }}</dd>
+          </div>
+          <div class="detail-row" *ngIf="s.justification">
+            <dt>Justification</dt>
+            <dd class="description">{{ s.justification }}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="panel">
+        <h2>Décision</h2>
+        <p class="help">Pour accepter ou rejeter ce signalement, une justification est obligatoire.</p>
+
+        <form [formGroup]="decisionForm" novalidate>
+          <label class="field">
+            <span>Justification <span class="required">*</span></span>
+            <textarea
+              formControlName="justification"
+              rows="5"
+              placeholder="Expliquez la raison de votre décision..."
+            ></textarea>
+          </label>
+          <div class="field-error" *ngIf="justification?.touched && justification?.invalid">
+            <span *ngIf="justification?.errors?.['required']">La justification est obligatoire.</span>
+            <span *ngIf="justification?.errors?.['minlength']">La justification doit contenir au moins 5 caractères.</span>
+          </div>
+
+          <p class="error-banner" *ngIf="actionError">{{ actionError }}</p>
+          <p class="success-banner" *ngIf="actionSuccess">{{ actionSuccess }}</p>
+
+          <div class="actions">
+            <button type="button" class="btn-accept" (click)="accepter()" [disabled]="isSubmitting">
+              {{ isSubmitting ? 'Traitement...' : 'Accepter' }}
+            </button>
+            <button type="button" class="btn-reject" (click)="rejeter()" [disabled]="isSubmitting">
+              {{ isSubmitting ? 'Traitement...' : 'Rejeter' }}
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </ng-container>
+</div>

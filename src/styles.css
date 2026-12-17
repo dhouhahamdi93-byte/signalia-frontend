@@ -1,1 +1,24 @@
-/* You can add global styles to this file, and also import other style files */
+/* Styles globaux simples pour l'application */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #182230;
+  background: #f4f7fb;
+  line-height: 1.4;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}

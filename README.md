@@ -1,59 +1,50 @@
-# SignaliaFrontend
+# SignalIA — Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.25.
+Interface web de modération pour le projet SignalIA.
+Elle permet aux administrateurs et modérateurs de se connecter et de traiter les signalements.
+Ce frontend consomme l’API SignalIA existante.
 
-## Development server
+## Stack
 
-To start a local development server, run:
+- Angular
+- TypeScript
+
+## Prérequis
+
+- Node.js et npm installés
+- Le backend SignalIA doit être démarré et accessible sur `http://localhost:3000`
+
+## Installation
 
 ```bash
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Puis ouvrir l’application sur `http://localhost:4200`.
 
-## Code scaffolding
+## Fonctionnalités
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Connexion avec authentification JWT
+- Intercepteur HTTP (ajout du token Bearer et gestion des erreurs 401)
+- Guard de routes (protection des pages réservées aux utilisateurs connectés)
+- Liste des signalements
+- Page de détail d’un signalement
+- Décision sur un signalement (accepter ou rejeter) avec justification obligatoire
 
-```bash
-ng generate component component-name
-```
+## Captures d’écran
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+![Connexion](docs/login.png)
 
-```bash
-ng generate --help
-```
+![Liste des signalements](docs/liste.png)
 
-## Building
+![Détail d’un signalement](docs/detail.png)
 
-To build the project run:
+## Backend
 
-```bash
-ng build
-```
+API backend du projet : [signalia-backend](https://github.com/dhouhahamdi93-byte/signalia-backend)
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Feuille de route
 
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- [Prévu] Dashboard
+- [Prévu] Analyse IA assistée avec décision humaine

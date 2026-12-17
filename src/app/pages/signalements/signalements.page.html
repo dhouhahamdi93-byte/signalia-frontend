@@ -1,0 +1,56 @@
+<div class="page">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">SignalIA</p>
+      <h1>Signalements</h1>
+      <p class="subtitle">Consultez les signalements et traitez-les depuis la page de détail.</p>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn-secondary" (click)="loadSignalements()">Actualiser</button>
+      <button class="btn-ghost" (click)="logout()">Se déconnecter</button>
+    </div>
+  </header>
+
+  <section class="panel">
+    <div *ngIf="isLoading" class="info">Chargement des signalements...</div>
+
+    <div *ngIf="!isLoading && errorMessage" class="error-banner">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="!isLoading && !errorMessage && signalements.length === 0" class="info">
+      Aucun signalement pour le moment.
+    </div>
+
+    <div *ngIf="!isLoading && !errorMessage && signalements.length > 0" class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Contenu</th>
+            <th>Motif</th>
+            <th>Statut</th>
+            <th>Date</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let s of signalements">
+            <td class="muted" [title]="s._id">#{{ getIdCourt(s) }}</td>
+            <td class="title-cell">
+              <div class="title">{{ getApercuContenu(s) }}</div>
+            </td>
+            <td>{{ s.motif }}</td>
+            <td>
+              <span [class]="getStatutClass(s)">{{ getStatutLabel(s) }}</span>
+            </td>
+            <td class="muted">{{ getDate(s) }}</td>
+            <td class="actions">
+              <a class="link" [routerLink]="['/signalements', s._id]">Voir le détail</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

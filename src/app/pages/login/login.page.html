@@ -1,0 +1,35 @@
+<div class="login-page">
+  <div class="login-card">
+    <p class="eyebrow">SignalIA</p>
+    <h1>Connexion</h1>
+    <p class="subtitle">Connectez-vous pour gérer les signalements.</p>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <label class="field">
+        <span>Email</span>
+        <input type="email" formControlName="email" placeholder="ex: admin@signal-ia.fr" />
+      </label>
+      <div class="field-error" *ngIf="email?.touched && email?.invalid">
+        <span *ngIf="email?.errors?.['required']">L'email est obligatoire.</span>
+        <span *ngIf="email?.errors?.['email']">Le format de l'email n'est pas valide.</span>
+      </div>
+
+      <label class="field">
+        <span>Mot de passe</span>
+        <input type="password" formControlName="motDePasse" placeholder="Votre mot de passe" />
+      </label>
+      <div class="field-error" *ngIf="motDePasse?.touched && motDePasse?.invalid">
+        <span *ngIf="motDePasse?.errors?.['required']">Le mot de passe est obligatoire.</span>
+        <span *ngIf="motDePasse?.errors?.['minlength']">Le mot de passe doit contenir au moins 4 caractères.</span>
+      </div>
+
+      <p class="error-banner" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <button type="submit" class="btn-primary" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Connexion...' : 'Se connecter' }}
+      </button>
+    </form>
+
+    <p class="hint">Accès réservé aux administrateurs et modérateurs.</p>
+  </div>
+</div>
