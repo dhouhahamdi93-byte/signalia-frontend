@@ -19,6 +19,12 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/signalement-detail/signalement-detail.page').then((m) => m.SignalementDetailPage)
   },
+  {
+    path: 'dashboard',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/dashboard/dashboard.page').then((m) => m.DashboardPage)
+  },
   // Par défaut, on envoie vers la liste (le guard redirigera vers /login si besoin).
   { path: '', pathMatch: 'full', redirectTo: 'signalements' },
   // Toute route inconnue renvoie vers la liste.

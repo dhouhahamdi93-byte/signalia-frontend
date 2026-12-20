@@ -164,6 +164,8 @@ h1 {
   border: 1px solid #c7d3e1;
   background: #fff;
   color: #243243;
+  text-decoration: none;
+  display: inline-block;
 }
 
 .btn-secondary:hover { background: #f5f8fb; }

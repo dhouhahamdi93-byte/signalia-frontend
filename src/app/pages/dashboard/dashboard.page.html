@@ -1,0 +1,61 @@
+<div class="page">
+  <a class="back-link" [routerLink]="['/signalements']">← Retour aux signalements</a>
+
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">SignalIA</p>
+      <h1>Tableau de bord</h1>
+      <p class="subtitle">Vue d'ensemble des signalements et de leur traitement.</p>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn-secondary" (click)="loadStats()">Actualiser</button>
+    </div>
+  </header>
+
+  <div *ngIf="isLoading" class="info panel">Chargement des statistiques...</div>
+
+  <div *ngIf="!isLoading && errorMessage" class="error-banner">
+    {{ errorMessage }}
+  </div>
+
+  <ng-container *ngIf="!isLoading && !errorMessage && stats as data">
+    <section class="cards" aria-label="Indicateurs principaux">
+      <article class="card">
+        <p class="card-label">Total des signalements</p>
+        <p class="card-value">{{ nombre(data.total) }}</p>
+      </article>
+      <article class="card">
+        <p class="card-label">En attente</p>
+        <p class="card-value">{{ nombre(data.parStatut.en_attente) }}</p>
+      </article>
+      <article class="card">
+        <p class="card-label">Acceptés</p>
+        <p class="card-value">{{ nombre(data.parStatut.accepte) }}</p>
+      </article>
+      <article class="card">
+        <p class="card-label">Rejetés</p>
+        <p class="card-value">{{ nombre(data.parStatut.rejete) }}</p>
+      </article>
+      <article class="card">
+        <p class="card-label">Temps moyen de traitement</p>
+        <p class="card-value" [class.card-value-text]="!hasTempsMoyen()">{{ tempsMoyenLabel }}</p>
+      </article>
+    </section>
+
+    <section class="panel motifs">
+      <h2>Répartition par motif</h2>
+
+      <p *ngIf="!hasMotifs()" class="info">Aucun motif enregistré.</p>
+
+      <div class="bar-row" *ngFor="let motif of data.parMotif | keyvalue">
+        <div class="bar-head">
+          <span class="bar-label">{{ motif.key }}</span>
+          <span class="bar-count">{{ motif.value }}</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" [style.width.%]="getBarWidth(motif.value)"></div>
+        </div>
+      </div>
+    </section>
+  </ng-container>
+</div>

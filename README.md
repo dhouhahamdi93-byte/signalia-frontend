@@ -31,6 +31,7 @@ Puis ouvrir l’application sur `http://localhost:4200`.
 - Liste des signalements
 - Page de détail d’un signalement
 - Décision sur un signalement (accepter ou rejeter) avec justification obligatoire
+- Tableau de bord : cartes de statistiques, répartition par motif et temps moyen de traitement
 
 ## Captures d’écran
 
@@ -40,11 +41,12 @@ Puis ouvrir l’application sur `http://localhost:4200`.
 
 ![Détail d’un signalement](docs/detail.png)
 
+![Tableau de bord](docs/dashboard.png)
+
 ## Backend
 
 API backend du projet : [signalia-backend](https://github.com/dhouhahamdi93-byte/signalia-backend)
 
 ## Feuille de route
 
-- [Prévu] Dashboard
 - [Prévu] Analyse IA assistée avec décision humaine
